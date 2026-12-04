@@ -1,0 +1,67 @@
+---
+import { brand } from "../data/brand.ts";
+import { comingSoon, social } from "../data/site.ts";
+import Layout from "../layouts/Layout.astro";
+
+const year = new Date().getFullYear();
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: brand.name,
+  url: Astro.site?.href,
+  sameAs: social.map(({ href }) => href),
+};
+---
+
+<Layout title={`${brand.name} · ${comingSoon.eyebrow}`} description={comingSoon.lede}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(structuredData).replaceAll("<", "\\u003c")} />
+
+  <div class="relative isolate flex min-h-svh flex-col overflow-hidden">
+    <!-- Soft light behind the name, and a fine grid that fades out toward the edges. -->
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10">
+      <div class="absolute top-[-20%] left-1/2 h-[70vmax] w-[70vmax] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,var(--accent-soft),transparent)] opacity-90"></div>
+      <div
+        class="absolute inset-0 bg-[linear-gradient(to_right,var(--line)_1px,transparent_1px),linear-gradient(to_bottom,var(--line)_1px,transparent_1px)] bg-size-[56px_56px] opacity-50 [mask-image:radial-gradient(ellipse_at_center,black_10%,transparent_70%)]"
+      >
+      </div>
+    </div>
+
+    <header class="container-page flex items-center justify-between gap-4 py-6">
+      <span class="font-heading text-lg tracking-tight">{brand.name}</span>
+      <span class="inline-flex items-center gap-2 rounded-full border bg-surface/70 px-3 py-1 text-xs font-medium text-muted backdrop-blur">
+        <span class="relative flex size-2">
+          <span class="absolute inline-flex size-full animate-ping rounded-full bg-accent opacity-60 motion-reduce:animate-none"></span>
+          <span class="relative inline-flex size-2 rounded-full bg-accent"></span>
+        </span>
+        In the works
+      </span>
+    </header>
+
+    <main id="main" class="container-page flex flex-1 flex-col items-center justify-center py-16 text-center">
+      <p class="eyebrow rise">{comingSoon.eyebrow}</p>
+      <h1 class="display rise mt-6 max-w-[14ch] text-[clamp(3.25rem,11vw,8.5rem)]" style="--rise-delay: 0.08s">{brand.name}</h1>
+      <p class="rise mt-8 max-w-[42ch] text-lg text-muted sm:text-xl" style="--rise-delay: 0.16s">{comingSoon.lede}</p>
+
+      <div class="rise mt-10" style="--rise-delay: 0.24s">
+        <a href={`mailto:${brand.email}`} class="btn btn-primary">{comingSoon.cta}</a>
+      </div>
+    </main>
+
+    <footer class="container-page flex flex-col items-center justify-between gap-3 py-8 text-sm text-muted sm:flex-row">
+      <p>© {year} {brand.name}</p>
+      {
+        social.length > 0 && (
+          <ul class="flex flex-wrap gap-x-5 gap-y-2">
+            {social.map((s) => (
+              <li>
+                <a href={s.href} rel="me" class="hover:text-ink">
+                  {s.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+    </footer>
+  </div>
+</Layout>

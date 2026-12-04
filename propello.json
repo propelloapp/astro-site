@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "kind": "site",
+  "env": {
+    "required": [],
+    "optional": []
+  },
+  "integrations": [],
+  "release": [
+    {
+      "id": "build",
+      "run": "pnpm build",
+      "artifact": ".cloudflare/output/v1",
+      "reason": "Compiles the Worker and its static assets"
+    },
+    {
+      "id": "check",
+      "run": "propello check --out .propello/report",
+      "report": ".propello/report",
+      "reason": "Checks copy, design, SEO, accessibility, and speed and attaches a release report"
+    },
+    {
+      "id": "candidate",
+      "use": "deploy.candidate",
+      "reason": "Deploys a private candidate Worker"
+    },
+    {
+      "id": "smoke",
+      "use": "smoke",
+      "with": {
+        "paths": [
+          "/"
+        ]
+      },
+      "reason": "Checks that the candidate serves its main routes"
+    },
+    {
+      "id": "switch",
+      "use": "switch",
+      "reason": "Makes the checked candidate live"
+    }
+  ]
+}

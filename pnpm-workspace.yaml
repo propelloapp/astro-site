@@ -1,0 +1,5 @@
+# pnpm settings for this site (it isn't a workspace of several packages).
+allowBuilds:
+  # workerd (the Workers runtime `pnpm dev` runs the site's Worker in) only checks its binary on
+  # install; the binary comes in its platform package, which is always installed.
+  workerd: true

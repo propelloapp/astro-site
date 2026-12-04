@@ -1,0 +1,153 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens: the site's whole look starts here. Change colors, type and radii in :root; the
+ * pages use them through Tailwind (bg-surface, text-muted, rounded-card, …), so nothing else needs
+ * to change. Keep text contrast at 4.5:1 or more against what it sits on.
+ */
+:root {
+  --bg: #f5f2ec; /* page background */
+  --surface: #ffffff; /* cards and raised areas */
+  --ink: #1a1815; /* text (15.8:1 on --bg) */
+  --muted: #5f5a52; /* secondary text (6.1:1 on --bg) */
+  --line: #e3ded4; /* borders and dividers */
+  --accent: #a8471f; /* links and highlights (5.2:1 on --bg) */
+  --accent-hover: #86391a;
+  --accent-ink: #ffffff; /* text on --accent */
+  --accent-soft: #f1e2d5; /* tinted areas */
+  --dark: #1a1815; /* buttons and dark sections */
+  --dark-ink: #f5f2ec; /* text on --dark */
+
+  --font-body: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-heading: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, ui-serif, serif;
+  --radius-card: 1.25rem;
+}
+
+@theme inline {
+  --font-sans: var(--font-body);
+  --font-heading: var(--font-heading);
+
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-dark: var(--dark);
+  --color-dark-ink: var(--dark-ink);
+
+  --radius-card: var(--radius-card);
+}
+
+@layer base {
+  * {
+    border-color: var(--line);
+  }
+  html {
+    scroll-behavior: smooth;
+    background: var(--bg);
+  }
+  body {
+    @apply bg-bg font-sans text-ink antialiased;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-heading);
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: var(--accent-soft);
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+  /* Big serif headlines. */
+  .display {
+    font-weight: 400;
+    letter-spacing: -0.03em;
+    line-height: 0.95;
+  }
+  .heading {
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+  /* Small caps-style label above a headline. */
+  .eyebrow {
+    @apply text-xs font-semibold tracking-[0.2em] text-muted uppercase;
+  }
+
+  .btn {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 font-semibold whitespace-nowrap transition;
+  }
+  .btn-primary {
+    @apply bg-dark text-dark-ink hover:bg-accent hover:text-accent-ink;
+  }
+  .btn-quiet {
+    @apply text-ink hover:bg-ink/5;
+  }
+
+  .card {
+    @apply rounded-card border bg-surface p-6;
+  }
+
+  /* Forms: a label wrapping its text and control. */
+  .field {
+    @apply grid gap-2 font-semibold;
+  }
+  .input {
+    @apply min-h-12 w-full rounded-full border bg-surface px-5 font-normal text-ink placeholder:text-muted;
+  }
+  .input:focus-visible {
+    outline-offset: 1px;
+  }
+  /* The <Form> component's sent and error messages. */
+  .propello-form-status {
+    @apply mt-3 text-sm font-semibold;
+  }
+  [data-propello-status="sent"] {
+    @apply text-ink;
+  }
+  [data-propello-status="error"] {
+    @apply text-accent;
+  }
+
+  /* A gentle rise into place as the page loads; `--rise-delay` staggers a group. */
+  .rise {
+    animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: var(--rise-delay, 0s);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .rise {
+    animation: none;
+  }
+}
