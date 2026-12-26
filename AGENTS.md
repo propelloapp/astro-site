@@ -23,5 +23,10 @@ Run `pnpm typecheck` after editing `propello.json` or `cloudflare.config.ts` to 
 
 ## Conventions
 
-- Set `SITE_URL` when building for an indexable domain.
+- Fill in `src/data/brand.ts` with the owner before writing copy: any value still wrapped in `placeholder("…")` is starter text. Write for `audience`, in `voice`.
+- Change the tokens in `src/styles/global.css` before restyling pages. Keep `theme-color` (`src/layouts/Layout.astro`) and `src/pages/site.webmanifest.ts` in step with them.
+- Every page passes its own `title` and `description` to `Layout.astro`, which writes the meta tags.
+- Put a blog, portfolio, or other repeating content in a content collection: entries in `src/content/<name>/`, schema in `src/content.config.ts`. MDX and RSS are installed.
+- The sitemap, `robots.txt`, and home-page Organization JSON-LD are built in. Add page-specific JSON-LD in the layout's `head` slot.
+- Set `SITE_URL` when building for an indexable domain. Builds without it, including previews, are intentionally `noindex`.
 - If adding local D1 later, declare `DB: bindings.d1({ name: "site", id: "00000000-0000-4000-8000-000000000001" })` in `cloudflare.config.ts`, put SQL in `migrations/`, add `"db:migrate:local": "cf d1 migrations apply 00000000-0000-4000-8000-000000000001 --dir migrations --local </dev/null"`, and run it before `cf dev`.
