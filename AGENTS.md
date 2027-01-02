@@ -5,7 +5,7 @@ Static Astro site on Cloudflare Workers with Tailwind CSS, `@astrojs/mdx`, `@ast
 ## Scripts
 
 - `pnpm dev` — run locally with `cf dev`
-- `pnpm typecheck` — regenerate Worker `Env` types (`cf workers types`, `scripts/env-types.ts`) and run `astro check`
+- `pnpm typecheck` — regenerate Worker `Env` types (`cf workers types`, `scripts/env-types.ts`), sync Astro types, and check TypeScript and `.astro` files with native `tsc` and `@astrojs/ts-content-mapper`
 - `pnpm test` — run unit tests (`node --test test/*.test.ts`)
 - `pnpm build` — build for Cloudflare with `cf build`
 

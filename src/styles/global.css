@@ -118,16 +118,6 @@
   .input:focus-visible {
     outline-offset: 1px;
   }
-  /* The <Form> component's sent and error messages. */
-  .propello-form-status {
-    @apply mt-3 text-sm font-semibold;
-  }
-  [data-propello-status="sent"] {
-    @apply text-ink;
-  }
-  [data-propello-status="error"] {
-    @apply text-accent;
-  }
 
   /* A gentle rise into place as the page loads; `--rise-delay` staggers a group. */
   .rise {

@@ -28,6 +28,8 @@ pnpm test
 pnpm build
 ```
 
+`pnpm typecheck` generates Worker and Astro types before running TypeScript 7.1. The experimental `@astrojs/ts-content-mapper` checks `.astro` files alongside TypeScript files. The `--runExternalCode` flag allows the compiler to load the mapper declared in `tsconfig.json`.
+
 ## License
 
 This starter is available under the [MIT License](LICENSE).
